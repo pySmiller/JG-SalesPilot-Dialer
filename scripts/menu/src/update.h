@@ -16,7 +16,7 @@
 
 // The full RC Menu shared as the Dialer (scripts\menu\build.ps1 -Dialer, JG_DIALER) updates from its own public repo.
 // Desktop\projects\JG-SalesPilot-Dialer\update_repo.ps1 -Release reads the version from here for the release's tag.
-#define JG_DIALER_VERSION L"1.0.0"
+#define JG_DIALER_VERSION L"1.0.1"
 #define JG_DIALER_RELEASES_REPO L"pySmiller/JG-SalesPilot-Dialer"
 
 // What check_for_update() updates: the open JG-ActPilot, the Dialer, or else the consumer build.

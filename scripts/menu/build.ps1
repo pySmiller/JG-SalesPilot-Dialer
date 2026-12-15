@@ -25,6 +25,8 @@ if ($Dialer) {
     [void](New-Item -ItemType Directory -Force $obj, (Join-Path $PSScriptRoot 'dialer'))
     $exe = Join-Path $PSScriptRoot 'dialer\JG-SalesPilot.exe'
     $common += ' /DJG_DIALER'
+    # The manifest (Common Controls 6, which the update dialog needs) goes inside the exe: the Dialer ships the exe alone.
+    $libs += ' /MANIFEST:EMBED'
 }
 $libs = 'user32.lib gdi32.lib comctl32.lib gdiplus.lib shell32.lib'
 
