@@ -46,7 +46,7 @@ git -C $here add -A
 git -C $here status --short
 "Version $tag"
 if ($Push) {
-    git -C $here commit -m "JG-SalesPilot Dialer $tag"
+    git -C $here commit -m "JG-SalesPilot Dialer $tag" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     git -C $here push
     # The release ZIP is what the app unpacks over its folder: program files only, never data\ (the user's own files).
     $zip = Join-Path ([IO.Path]::GetTempPath()) "JG-SalesPilot-Dialer-$tag.zip"
