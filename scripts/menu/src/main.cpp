@@ -106,7 +106,11 @@ static const wchar_t WINDOW_CLASS[] = L"JGBuilding", SINGLE_MUTEX[] = L"JG-Sales
 static const bool ACTPILOT = false;
 #else
 #define JG_APP_TITLE L"JG-SalesPilot"
+#ifdef JG_DIALER
+#define JG_APP_VERSION JG_DIALER_VERSION  // update.h
+#else
 #define JG_APP_VERSION L"1.0.0"
+#endif
 static const wchar_t WINDOW_CLASS[] = L"RCMenu", SINGLE_MUTEX[] = L"RC Menu (rc_menu.exe)";
 static const bool ACTPILOT = false;
 #endif
@@ -2930,7 +2934,8 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int) {
     }
     // The consumer build must be up to date: a newer release on GitHub has to be installed before it opens.
     // The consumer build and the open JG-ActPilot can't be used until they are on the latest release (update.cpp).
-#ifdef JG_OPEN
+    // So can the Dialer (build.ps1 -Dialer): the full RC Menu shared from pySmiller/JG-SalesPilot-Dialer.
+#if defined(JG_OPEN) || defined(JG_DIALER)
     if (!check_for_update()) {
 #else
     if (BUILDING_ONLY && !ACTPILOT && !check_for_update()) {

@@ -14,11 +14,20 @@
 #define JG_ACTPILOT_VERSION L"1.2.3"
 #define JG_ACTPILOT_RELEASES_REPO L"pySmiller/JG-ActPilot-releases"
 
-// What check_for_update() updates: the open JG-ActPilot, or else the consumer build.
+// The full RC Menu shared as the Dialer (scripts\menu\build.ps1 -Dialer, JG_DIALER) updates from its own public repo.
+// Desktop\projects\JG-SalesPilot-Dialer\update_repo.ps1 -Release reads the version from here for the release's tag.
+#define JG_DIALER_VERSION L"1.0.0"
+#define JG_DIALER_RELEASES_REPO L"pySmiller/JG-SalesPilot-Dialer"
+
+// What check_for_update() updates: the open JG-ActPilot, the Dialer, or else the consumer build.
 #if defined(JG_ACTPILOT) && defined(JG_OPEN)
 #define JG_UPDATE_APP L"JG-ActPilot"
 #define JG_UPDATE_VERSION JG_ACTPILOT_VERSION
 #define JG_UPDATE_REPO JG_ACTPILOT_RELEASES_REPO
+#elif defined(JG_DIALER)
+#define JG_UPDATE_APP L"JG-SalesPilot"
+#define JG_UPDATE_VERSION JG_DIALER_VERSION
+#define JG_UPDATE_REPO JG_DIALER_RELEASES_REPO
 #else
 #define JG_UPDATE_APP L"JG-SalesPilot"
 #define JG_UPDATE_VERSION JG_CONSUMER_VERSION

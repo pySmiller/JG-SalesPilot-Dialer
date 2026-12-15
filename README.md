@@ -15,6 +15,9 @@ It installs for your Windows user only (no admin needed) into `%LOCALAPPDATA%\JG
 Python 3.14 if missing, and puts shortcuts on the Desktop. Run the same command again to update; your leads, logs
 and data files are kept.
 
+The app updates itself: each time it opens it checks the latest release here, and when there is a newer one it
+can't be used until it updates (one click, then it reopens).
+
 ## Use
 
 1. Install the RingCentral desktop app and sign in.

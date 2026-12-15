@@ -2,7 +2,8 @@
 #   irm https://raw.githubusercontent.com/pySmiller/JG-SalesPilot-Dialer/main/setup.ps1 | iex
 # Installs for this Windows user only (no admin) into %LOCALAPPDATA%\JG-SalesPilot Dialer, installs Python 3.14 if it
 # is missing, and adds Desktop and Start menu shortcuts. Run it again to update: your leads.csv, calls.csv, logs and
-# data files are kept.
+# data files are kept. After that, the app updates itself: each start it checks the latest GitHub release and can't be
+# used until it is on it.
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $repo = 'pySmiller/JG-SalesPilot-Dialer'

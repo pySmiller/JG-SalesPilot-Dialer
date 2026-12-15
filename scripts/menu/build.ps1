@@ -5,7 +5,10 @@
 #   .\build.ps1 -Fast        quick build while trying changes: only the .cpp files changed since the last -Fast build
 #                            (all of them when a .h changed), not optimized, no self-test.
 #   .\build.ps1 -Fast -Run   the same, but closes the running JG-SalesPilot first and opens the new one after.
-param([switch]$Fast, [switch]$Run)
+#   .\build.ps1 -Dialer      full build of the shared Dialer (JG_DIALER) into dialer\JG-SalesPilot.exe: each start it
+#                            must update if pySmiller/JG-SalesPilot-Dialer has a newer release (update.cpp).
+param([switch]$Fast, [switch]$Run, [switch]$Dialer)
+if ($Dialer -and $Fast) { throw '-Dialer is always a full build; leave out -Fast.' }
 $ErrorActionPreference = 'Stop'
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 if (-not (Test-Path $vswhere)) { throw 'Visual Studio Build Tools are not installed.' }
@@ -17,6 +20,12 @@ $obj = Join-Path $src 'obj'
 [void](New-Item -ItemType Directory -Force $obj)
 $exe = Join-Path $PSScriptRoot 'JG-SalesPilot.exe'
 $common = '/nologo /std:c++17 /EHsc /W3 /MT /utf-8 /DUNICODE /D_UNICODE /permissive-'
+if ($Dialer) {
+    $obj = Join-Path $obj 'dialer'
+    [void](New-Item -ItemType Directory -Force $obj, (Join-Path $PSScriptRoot 'dialer'))
+    $exe = Join-Path $PSScriptRoot 'dialer\JG-SalesPilot.exe'
+    $common += ' /DJG_DIALER'
+}
 $libs = 'user32.lib gdi32.lib comctl32.lib gdiplus.lib shell32.lib'
 
 if ($Run) {
